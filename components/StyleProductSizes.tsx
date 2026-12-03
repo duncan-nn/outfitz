@@ -9,11 +9,6 @@ import {
 import { ProductSize } from "@/types/product";
 import { Badge } from "./ui/badge";
 
-// export interface ProductSize {
-//   id: string;
-//   label: string;
-//   available: boolean;
-// }
 
 interface ProductSizesProps {
   sizes: ProductSize[];

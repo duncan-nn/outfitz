@@ -1,69 +1,168 @@
-import { calculateDiscount } from "@/lib/utils";
-import { ProductItem } from "@/types/product";
-import { Plus } from "lucide-react";
-import Image from "next/image";
+"use client";
 
+import Image from "next/image";
+import { Plus } from "lucide-react";
+
+import type { StyleProduct } from "@/types/style";
 
 type SidebarProductItemProps = {
-  item: ProductItem;
-  onClick?: (item: ProductItem) => void;
+  item: StyleProduct;
+  onClick?: (item: StyleProduct) => void;
 };
 
 export function SidebarProductItem({
   item,
   onClick,
 }: SidebarProductItemProps) {
+  const currency = "₦";
 
-  const discount = calculateDiscount(item.price, item.percentageDiscount);
-  const currency = process.env.CURRENCY_SYMBOL || '₦';
+  const image =
+    item.featuredImage ||
+    item.images?.[0]?.url ||
+    "/images/placeholder.jpg";
+
+  const hasDiscount = item.discount > 0;
 
   return (
     <button
-      key={item.id}
       type="button"
       onClick={() => onClick?.(item)}
-      className="flex w-full mb-2 items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-muted"
+      className="
+        group
+        flex
+        min-h-[104px]
+        w-full
+        items-center
+        gap-4
+        rounded-[18px]
+        border
+        border-border
+        bg-background
+        p-3
+        text-left
+        transition-all
+        duration-200
+        hover:border-foreground/20
+        hover:bg-muted/30
+      "
     >
-      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-muted">
+      {/* ============================================================
+          PRODUCT IMAGE
+      ============================================================ */}
+
+      <div
+        className="
+          relative
+          h-[76px]
+          w-[76px]
+          shrink-0
+          overflow-hidden
+          rounded-[9px]
+          bg-muted
+        "
+      >
         <Image
-          src={item.featuredImage}
+          src={image}
           alt={item.name}
           fill
-          className="object-cover"
+          sizes="76px"
+          className="
+            object-cover
+            transition-transform
+            duration-300
+            group-hover:scale-[1.03]
+          "
         />
       </div>
 
+      {/* ============================================================
+          PRODUCT INFORMATION
+      ============================================================ */}
+
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-sm font-medium text-sidebar-foreground">{item.name}</h3>
+        {/* Product name */}
+        <h3
+          className="
+            truncate
+            text-[15px]
+            font-medium
+            leading-5
+            text-foreground
+            capitalize
+          "
+        >
+          {item.name}
+        </h3>
 
-        {
-          item.percentageDiscount > 0 ? (
-            <div className="flex gap-2 items-center mt-1 text-sm">
-              <span className="text-sm text-emerald-600">
-                {currency}{discount.discountedPrice.toLocaleString()}
-              </span>
-              <span className="text-sm text-muted-foreground line-through">
-                {currency}{discount.originalPrice.toLocaleString()}
-              </span>
-            </div>
+        {/* Price + Discount */}
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+          {/* Current price */}
+          <span className="text-[16px] font-normal leading-5 text-foreground">
+            {currency}
+            {item.price.toLocaleString("en-NG")}
+          </span>
 
-          ) : (
-            <div className="flex gap-2 items-center mt-1 text-sm">
-              <span className="text-sm text-emerald-600">
-                {currency}{item.price.toLocaleString()}
-              </span>
-            </div>
-          )
-        }
+          {/* Old price */}
+          {hasDiscount && item.oldPrice !== null && (
+            <span
+              className="
+                text-[12px]
+                leading-4
+                text-muted-foreground
+                line-through
+              "
+            >
+              {currency}
+              {item.oldPrice.toLocaleString("en-NG")}
+            </span>
+          )}
 
-        <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-          <span>{item.colors.length} Colors</span>
-          <span>•</span>
-          <span>{item.sizes.length} Sizes</span>
+          {/* Discount badge */}
+          {hasDiscount && (
+            <span
+              className="
+                rounded-full
+                bg-emerald-500
+                px-2
+                py-[3px]
+                text-[11px]
+                font-medium
+                leading-3
+                text-white
+              "
+            >
+              {item.discount}% off
+            </span>
+          )}
         </div>
       </div>
 
-      <Plus className="h-4 w-4 text-muted-foreground" />
+      {/* ============================================================
+          ADD BUTTON
+      ============================================================ */}
+
+      <span
+        className="
+          flex
+          h-9
+          w-9
+          shrink-0
+          items-center
+          justify-center
+          rounded-full
+          text-muted-foreground
+          transition-colors
+          group-hover:bg-muted
+          group-hover:text-foreground
+        "
+      >
+        <Plus
+          className="h-5 w-5"
+          strokeWidth={1.8}
+        />
+      </span>
     </button>
   );
 }
+
+export default SidebarProductItem;

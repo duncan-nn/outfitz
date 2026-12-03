@@ -15,22 +15,24 @@ export default function ProductCard({
 }: ProductCardProps) {
 
   const currency = process.env.CURRENCY_SYMBOL || '₦';
-  const discount = calculateDiscount(product.price, product.percentageDiscount);
+  //const discount = calculateDiscount(product.price, product.percentageDiscount);
 
   return (
     <Link
       href={`/product/${product.slug}`}
+      target="_blank"
+      rel="noopener noreferrer"
       className="group block w-full"
     >
       {/* IMAGE */}
 
-      <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
+      <div className="relative aspect-[3/5] overflow-hidden bg-neutral-100">
 
         {/* Discount */}
 
-        {product.percentageDiscount > 0 && (
+        {product.discount > 0 && (
           <span className="absolute right-3 top-3 z-20 rounded-md bg-white px-2 py-1 text-xs font-medium text-emerald-600 shadow-sm">
-            %{product.percentageDiscount} off
+            %{product.discount} off
           </span>
         )}
 
@@ -65,21 +67,14 @@ export default function ProductCard({
 
         <div className="flex items-center gap-3">
 
-          {
-            product.percentageDiscount > 0 ? (
-              <span className="text-sm font-medium text-sidebar-foreground">
-                {currency}{discount.discountedPrice.toLocaleString()}
-              </span>
-            ) : (
-              <span className="text-sm font-medium text-sidebar-foreground">
-                {currency}{product.price.toLocaleString()}
-              </span>
-            )
-          }
 
-          { product.percentageDiscount > 0 && (
+          <span className="text-sm font-medium text-sidebar-foreground">
+            {currency}{product.price.toLocaleString()}
+          </span>
+
+          { product.discount > 0 && (
             <span className="text-sm text-sidebar-foreground/40 line-through">
-              {currency}{discount.originalPrice.toLocaleString()}
+              {currency}{product.oldPrice.toLocaleString()}
             </span>
           )}
 

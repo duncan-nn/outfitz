@@ -3,10 +3,16 @@
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { ProductImage } from "@/types/product";
+// import { ProductImage } from "@/types/product";
 
+type Image = {
+  id: string;
+  url: string;
+  alt: string | null;
+  sortOrder: number;
+}
 interface ProductGalleryProps {
-  images: ProductImage[];
+  images: Image[];
 }
 
 export default function ProductGallery({
@@ -24,14 +30,14 @@ export default function ProductGallery({
             type="button"
             onClick={() => setActiveImage(image)}
             className={cn(
-              "group relative aspect-square overflow-hidden bg-neutral-100",
+              "group relative aspect-[3/5] overflow-hidden bg-neutral-100",
             //   activeImage === image &&
             //     "ring-2 ring-black ring-offset-2"
             )}
           >
             <Image
               src={image.url}
-              alt="Product"
+              alt={""}
               fill
               sizes="50vw"
               className="object-cover transition-all duration-500 group-hover:scale-105"

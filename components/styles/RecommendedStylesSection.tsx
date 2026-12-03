@@ -1,8 +1,8 @@
-import RecommendedStyles from "@/components/styles/RecommendedStyles";
-import { getRecommendedStyles } from "@/lib/styles";
+// import RecommendedStyles from "@/components/styles/RecommendedStyles";
+// import { getRecommendedStyles } from "@/lib/styles";
 
-export default async function RecommendedStylesSection() {
-  const styles = await getRecommendedStyles()
+// export default async function RecommendedStylesSection() {
+//   const styles = await getRecommendedStyles()
 
-  return <RecommendedStyles styles={styles} />;
-}
+//   return <RecommendedStyles styles={styles} />;
+// }

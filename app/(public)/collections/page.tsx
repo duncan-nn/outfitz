@@ -1,8 +1,5 @@
-import CollectionGrid from '@/components/collection/CollectionGrid'
-import HeroCarousel from '@/components/HeroCarousel'
-import { notFound } from 'next/navigation'
-import { getCollections } from '@/lib/styles'
-import { Metadata } from 'next'
+import CollectionsClient from "@/components/collection/CollectionsClient";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Collections | OUTFITZ | Made for Men on a Mission",
@@ -36,7 +33,6 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "OUTFITZ | Made for Men on a Mission",
@@ -59,25 +55,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function CollectionsPage() {
-    const collections = await getCollections()
-
-    if (!collections) {
-            notFound();
-    }
-    
-
-    return (
-        <div className='mb-20'>
-            <HeroCarousel slides={collections} />
-            <div className='w-full mt-10 md:mt-15 px-4 md:px-6 lg:px-10'>
-                <h1 className='text-5xl md:text-7xl text-sidebar-foreground font-bold capitalize'>Latest Collections</h1>
-                <div className="w-full mt-6 md:mt-8">
-                    <CollectionGrid
-                        collections={collections}
-                    />
-                </div>
-            </div>
-        </div>
-  )
+export default function CollectionsPage() {
+  return <CollectionsClient />;
 }

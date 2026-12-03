@@ -138,3 +138,7 @@
         }
     }
 }
+
+.section-wrapper {
+  @apply w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-[7%] lg:py-28;
+}

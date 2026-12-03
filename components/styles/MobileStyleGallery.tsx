@@ -61,7 +61,7 @@ export default function MobileStyleGallery({
             >
               <Image
                 src={image.url}
-                alt={image.alt}
+                alt={image.alt ?? ""}
                 fill
                 className="object-cover"
                 priority

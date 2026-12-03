@@ -23,9 +23,11 @@ export type ProductItem = {
   name: string;
   slug: string;
   category: string;
-
+  
+  oldPrice: number;
   price: number;
   percentageDiscount: number;
+  discount: number;
 
   longDescription: string;
   shortDescription: string;
@@ -49,9 +51,29 @@ export type PrimaryCategory = {
   name: string;
 };
 
-export type SubCategory = {
+// export type SubCategory = {
+//   id: string;
+//   primaryCategoryId: string;
+//   slug: string;
+//   name: string;
+// };
+
+export interface SubCategory {
   id: string;
-  primaryCategoryId: string;
-  slug: string;
   name: string;
-};
+  slug: string;
+  description?: string | null;
+  image?: string | null;
+  isActive: boolean;
+  sortOrder: number;
+
+  categoryGroup?: {
+    id: string;
+    name: string;
+    slug: string;
+  } | null;
+
+  _count?: {
+    products: number;
+  };
+}

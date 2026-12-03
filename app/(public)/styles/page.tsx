@@ -1,17 +1,7 @@
-import React from 'react'
-import { getCollections, getStyles } from '@/lib/styles'
-import { notFound } from 'next/navigation'
-import Header from './Header'
-import StylesGrid from './StylesGrid';
-import { Metadata } from 'next';
-
-type StylePageProps = {
-  searchParams: Promise<{
-    page?: string;
-    search?: string;
-    collection?: string;
-  }>;
-};
+import React from "react";
+import StylesGrid from "./StylesGrid";
+import { Metadata } from "next";
+import { getCollections } from "@/lib/collections";
 
 export const metadata: Metadata = {
   title: "Shop Complete OUTFITZ | Made for Men on a Mission",
@@ -45,7 +35,6 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "OUTFITZ | Made for Men on a Mission",
@@ -68,34 +57,49 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function StylesPage({ searchParams, }: StylePageProps) {
-    const params = await searchParams;
+type StylesPageProps = {
+  searchParams: Promise<{
+    collection?: string;
+    page?: string;
+    search?: string;
+    sort?: string;
+    limit?: string;
+  }>;
+};
 
-    const stylesData = await getStyles({
-      page: Number(params.page ?? 1),
-      search: params.search,
-      collection: params.collection,
-    });
+export default async function StylesPage({
+  searchParams,
+}: StylesPageProps) {
+  const params = await searchParams;
 
-    const collections = await getCollections()
+  const collections = await getCollections();
 
-    if (!stylesData.styles) {
-        notFound();
-    }
+  const collectionSlug =
+    params.collection?.trim() || undefined;
+
+  const pageParam = Number(params.page || "1");
+  const page =
+    Number.isFinite(pageParam) && pageParam > 0
+      ? Math.floor(pageParam)
+      : 1;
+
+  const search =
+    params.search?.trim() || "";
+
+  const sort =
+    params.sort?.trim() || "featured";
 
   return (
     <div className="min-h-[70vh] mx-6 py-6">
-        <div className=" max-w-7xl mx-auto">
-            <Header 
-                collectionTitle={stylesData.collectionName}
-                collectionImage={stylesData.collectionImage}
-                collectionDescription={stylesData.collectionDescription}
-            />
-            <StylesGrid 
-                collections={collections}
-                styles={stylesData.styles}
-            />
-        </div>
+      <div className="max-w-7xl mx-auto">
+        <StylesGrid
+          collections={collections}
+          collectionSlug={collectionSlug}
+          page={page}
+          search={search}
+          sort={sort}
+        />
+      </div>
     </div>
-  )
+  );
 }

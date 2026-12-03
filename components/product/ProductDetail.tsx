@@ -4,11 +4,66 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import ProductGallery from "./ProductGallery";
 import ProductDescription from "./ProductDescription";
 import MobileProductGallery from "./MobileProductGallery";
-import { ProductItem } from "@/types/product";
+// import { ProductItem } from "@/types/product";
 import ProductInfo from "./ProductInfo";
 
+type Product = {
+  id: string;
+  name: string;
+  slug: string;
+
+  shortDescription: string | null;
+  longDescription: string | null;
+
+  featuredImage: string | null;
+
+  isActive: boolean;
+
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+  } | null;
+
+  images: {
+    id: string;
+    url: string;
+    alt: string | null;
+    sortOrder: number;
+  }[];
+
+  variants: {
+    id: string;
+    sku: string;
+    price: number;
+    percentageDiscount: number;
+    stock: number;
+
+    color: {
+      id: string;
+      name: string;
+      label: string;
+      hex: string;
+    } | null;
+
+    size: {
+      id: string;
+      name: string;
+      label: string;
+    } | null;
+  }[];
+
+  price: number | null;
+  oldPrice: number | null;
+  discount: number;
+  priceVariantId: string | null;
+
+  inStock: boolean;
+};
+
+
 interface ProductDetailProps {
-  product : ProductItem;
+  product : Product;
 }
 
 export default function ProductDetail({product}: ProductDetailProps) {

@@ -6,8 +6,15 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ProductImage } from "@/types/product";
 
+type Image = {
+  id: string;
+  url: string;
+  alt: string | null;
+  sortOrder: number;
+}
+
 interface MobileProductGalleryProps {
-  images: ProductImage[];
+  images: Image[];
 }
 
 export default function MobileProductGallery({
@@ -57,11 +64,11 @@ export default function MobileProductGallery({
           {images.map((image) => (
             <div
               key={image.id}
-              className="relative min-w-full aspect-square"
+              className="relative min-w-full aspect-[3/5]"
             >
               <Image
                 src={image.url}
-                alt={image.alt}
+                alt={""}
                 fill
                 className="object-cover"
                 priority

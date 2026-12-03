@@ -3,6 +3,7 @@ import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
 export interface CartItem {
     id: string; // Unique cart item id
     productId: string;
+    variantId: string;
     sku: string;
     slug: string;
     category: string;
@@ -10,10 +11,8 @@ export interface CartItem {
     color: string;
     size: string;
     quantity: number;
-
     price: number;
     percentageDiscount: number;
-
     featuredImage: string;
 }
 

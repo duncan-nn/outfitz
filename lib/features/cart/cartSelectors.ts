@@ -17,22 +17,15 @@ export const selectSubtotal = (state: RootState) =>
     0
   );
 
-  export const selectTotalDiscount = createSelector(
+export const selectTotalDiscount = createSelector(
   [selectCartItems],
   (cartItems) =>
-    cartItems.reduce((total, item) => {
-      const discountedPrice = calculateDiscount(
-        item.price,
-        item.percentageDiscount
-      );
-
-      const discountAmount = item.price - discountedPrice.discountedPrice;
-
-      return total + discountAmount * item.quantity;
+    cartItems.reduce((sum, item) => {
+      return sum + item.percentageDiscount;
     }, 0)
 );
 
 export const selectTotal = createSelector(
   [selectSubtotal, selectTotalDiscount],
-  (subtotal, totalDiscount) => subtotal - totalDiscount
+  (subtotal, totalDiscount) => subtotal
 );

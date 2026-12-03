@@ -1,10 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google"
 import type { Metadata } from "next";
 import "../globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
-import MegaMenu from "@/components/navbar/MegaMenu";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
@@ -25,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <MegaMenu />
+      <Navbar />
         {children}
       <Footer />
     </>

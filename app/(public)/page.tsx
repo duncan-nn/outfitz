@@ -1,10 +1,8 @@
-import { Suspense } from "react"
-import { collections } from "@/data/collection"
-import RecommendedStylesSection from "@/components/styles/RecommendedStylesSection"
-import RecommendedStylesSkeleton from "@/components/styles/RecommendedStylesSkeleton"
-import ShopCompleteOutfits from "@/components/home/ShopCompleteOutfit"
-import HeroCarousel from "@/components/HeroCarousel"
 import { Metadata } from "next"
+import Hero from "@/components/home/Hero"
+import TheLook from "@/components/home/TheLook"
+import CollectionSection from "@/components/home/CollectionSection"
+import NewIn from "@/components/home/NewIn"
 
 
 export const metadata: Metadata = {
@@ -66,15 +64,10 @@ export default function HomePage() {
 
   return (
     <div className='mb-20'>
-      <HeroCarousel slides={collections} />
-      <div className="">
-        <ShopCompleteOutfits />
-      </div>
-      <div className="px-4 md:px-6 lg:px-10 mt-10 md:mt-16">
-        <Suspense fallback={<RecommendedStylesSkeleton />}>
-          <RecommendedStylesSection />
-        </Suspense>
-      </div>
+      <Hero />
+      <TheLook />
+      <CollectionSection />
+      <NewIn />
     </div>
   )
 }

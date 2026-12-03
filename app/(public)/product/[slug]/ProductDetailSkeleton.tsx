@@ -12,13 +12,13 @@ export default function ProductDetailSkeleton() {
         <div className="lg:col-span-8">
           {/* Mobile */}
           <div className="lg:hidden">
-            <Skeleton className="aspect-square w-full rounded-lg" />
+            <Skeleton className="aspect-[3/5] w-full rounded-lg" />
 
             <div className="mt-4 grid grid-cols-4 gap-3">
               {Array.from({ length: 4 }).map((_, index) => (
                 <Skeleton
                   key={index}
-                  className="aspect-square rounded-md"
+                  className="aspect-[3/5] rounded-md"
                 />
               ))}
             </div>
@@ -29,7 +29,7 @@ export default function ProductDetailSkeleton() {
             {Array.from({ length: 4 }).map((_, index) => (
               <Skeleton
                 key={index}
-                className="aspect-square rounded-lg"
+                className="aspect-[3/5] rounded-lg"
               />
             ))}
           </div>

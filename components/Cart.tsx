@@ -84,24 +84,17 @@ export default function Cart() {
                             className="absolute right-0 top-0 size-5 text-red-500 lg:top-3"
                             />
 
-                            {item.percentageDiscount > 0 ? (
                             <div className="flex flex-col items-end gap-1 lg:flex-row lg:gap-2">
-                                <span className="text-sidebar-foreground/40 text-sm line-through">
-                                {currency}
-                                {discount.originalPrice.toLocaleString()}
-                                </span>
-
                                 <span className="text-md font-medium text-sidebar-foreground">
-                                {currency}
-                                {discount.discountedPrice.toLocaleString()}
+                                    {currency}
+                                    {item.price.toLocaleString()}
                                 </span>
+                                {item.percentageDiscount > 0 && (
+                                    <span className="text-sidebar-foreground/40 text-sm">
+                                        %{item.percentageDiscount} off
+                                    </span>
+                                )}
                             </div>
-                            ) : (
-                            <span className="text-md font-medium text-sidebar-foreground">
-                                {currency}
-                                {item.price.toLocaleString()}
-                            </span>
-                            )}
 
                             <div className="mt-2">
                             <CartQuantitySelector
@@ -168,7 +161,7 @@ export default function Cart() {
                         {
                             totalDiscount > 0 ? 
                             <span className="font-medium text-green-600">
-                                {currency}{totalDiscount.toLocaleString()}
+                                %{totalDiscount} off
                             </span>
                             :
                             <span className="font-medium text-green-600">
@@ -195,16 +188,55 @@ export default function Cart() {
                     </div>
                 </div>
     
-                <Button className="mt-8 h-14 w-full rounded-full text-base font-medium">
+                {/* <Button className="mt-8 h-14 w-full rounded-full text-base font-medium">
                     CHECKOUT
-                </Button>
+                </Button> */}
+                <Link
+                href="/cart"
+                className="
+                    flex
+                    h-[64px]
+                    mt-8
+                    flex-1
+                    items-center
+                    justify-center
+                    gap-3
+                    bg-black
+                    text-[15px]
+                    text-white
+                    transition-opacity
+                    hover:opacity-80
+                "
+                >
+                    CHECKOUT
+                </Link>
     
-                <Button
+                {/* <Button
                     variant="outline"
                     className="mt-4 h-14 w-full rounded-full text-base font-medium"
                 >
                     MEMBER CHECKOUT
-                </Button>
+                </Button> */}
+                <Link
+                href="/cart"
+                className="
+                    flex
+                    h-[64px]
+                    mt-4
+                    flex-1
+                    items-center
+                    justify-center
+                    gap-3
+                    border
+                    border-black
+                    text-[15px]
+                    transition-colors
+                    hover:bg-black
+                    hover:text-white
+                "
+                >
+                MEMBER CHECKOUT
+                </Link>
             </aside>
         </div>
   )

@@ -1,19 +1,19 @@
-"use client"
+// "use client"
 
-import { StyleItem } from '@/types/style';
-import StyleSlider from './StyleSlider';
+// import { StyleItem } from '@/types/style';
+// import StyleSlider from './StyleSlider';
 
-type RecommendedStylesProps = {
-  styles: StyleItem[];
-};
+// type RecommendedStylesProps = {
+//   styles: StyleItem[];
+// };
 
-export default function RecommendedStyles({styles}: RecommendedStylesProps) {
-  return (
-    <div className='w-full'>
-        <StyleSlider
-            title="Styles For You"
-            styles={styles}
-        />
-    </div>
-  )
-}
+// export default function RecommendedStyles({styles}: RecommendedStylesProps) {
+//   return (
+//     <div className='w-full'>
+//         <StyleSlider
+//             title="Styles For You"
+//             styles={styles}
+//         />
+//     </div>
+//   )
+// }
